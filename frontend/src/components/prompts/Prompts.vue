@@ -518,6 +518,9 @@ export default {
       if (event.defaultPrevented) {
         return;
       }
+      if (this.isEditableTarget(event.target)) {
+        return;
+      }
 
       const primary = this.findPrimaryActionButton(top.id);
       if (!primary) {
@@ -526,6 +529,10 @@ export default {
       event.preventDefault();
       event.stopPropagation();
       primary.click();
+    },
+    isEditableTarget(target) {
+      const tag = target?.tagName?.toLowerCase();
+      return tag === "input" || tag === "textarea" || tag === "select" || Boolean(target?.isContentEditable);
     },
     findPrimaryActionButton(promptId) {
       const root = this.getPromptElement(promptId);

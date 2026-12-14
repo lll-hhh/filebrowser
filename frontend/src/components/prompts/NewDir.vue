@@ -112,7 +112,7 @@ export default {
     async submit(event) {
       try {
         event.preventDefault();
-        if (this.name === "") return;
+        if (this.creating || this.name === "") return;
         await this.createDirectory(false);
       } catch (error) {
         console.error(error);
